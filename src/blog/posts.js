@@ -51,6 +51,7 @@ export const works = Object.entries(workFiles).map(([path, raw]) => {
     slug: path.split("/").pop().replace(/\.md$/, ""),
     title: meta.title || "(untitled)",
     summary: meta.summary || "",
+    useFor: meta.useFor || "",
     updated: meta.updated || "",
     body,
   };

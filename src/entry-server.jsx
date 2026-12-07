@@ -130,6 +130,32 @@ export function routes() {
   return list;
 }
 
+// /llms.txt (https://llmstxt.org): a plain-Markdown map of the site for AI assistants.
+// One entry per work, in the homepage order: what it is, where it lives, when to use it.
+export function llmsTxt() {
+  const lines = [
+    `# ${zh.meta.title}`,
+    "",
+    `> ${zh.meta.description}所有工具都免費使用；下面列出每個工具的用途、網址與適用情境。`,
+    "",
+    "## 工具",
+    "",
+  ];
+  for (const prod of zh.products) {
+    const w = works.find((x) => x.slug === prod.id);
+    if (!w) continue;
+    lines.push(`- [${w.title}](${prod.links[0].url})：${w.summary}`);
+    lines.push(`  - 類型：${prod.kind}`);
+    if (w.useFor) lines.push(`  - 適用情境：${w.useFor}`);
+    lines.push(`  - 介紹：${ORIGIN}/works/${w.slug}`);
+  }
+  lines.push("", "## 其他", "");
+  lines.push(`- [Blog](${ORIGIN}/blog)：做工具時踩過的坑、設計取捨與使用教學`);
+  lines.push(`- [RSS](${ORIGIN}/rss.xml)`);
+  lines.push(`- [Sitemap](${ORIGIN}/sitemap.xml)`);
+  return lines.join("\n") + "\n";
+}
+
 // Feed items for /rss.xml, newest first.
 export function feed() {
   return posts.map((p) => ({ slug: p.slug, title: p.title, date: p.date, summary: p.summary, tags: p.tags }));

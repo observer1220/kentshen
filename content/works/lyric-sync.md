@@ -1,6 +1,7 @@
 ---
 title: 歌謡同調 Kayo Docho
 summary: 在 YouTube 播放日韓歌曲時自動同步歌詞，標註假名、羅馬拼音與翻譯，還能變速、降 Key 練唱。
+useFor: 用電腦版 Chrome 看 YouTube 日韓歌曲，想看懂歌詞、跟唱或練唱時。
 updated: 2026-11-13
 ---
 

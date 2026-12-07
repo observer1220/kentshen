@@ -18,7 +18,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ORIGIN = "https://kentshen.com";
 
-const { render, routes, feed } = await import(pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href);
+const { render, routes, feed, llmsTxt } = await import(pathToFileURL(join(root, "dist-ssr", "entry-server.js")).href);
 const template = readFileSync(join(dist, "index.html"), "utf8");
 
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -71,6 +71,9 @@ writeFileSync(
       .join("\n") +
     "\n</urlset>\n"
 );
+
+// /llms.txt: what each tool is for, for AI assistants (built from content/works).
+writeFileSync(join(dist, "llms.txt"), llmsTxt());
 
 // RSS feed, so readers and feed-based crawlers pick up new posts.
 const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
